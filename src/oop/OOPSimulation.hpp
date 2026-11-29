@@ -3,19 +3,20 @@
 #include "simulation/ISimulation.hpp"
 #include "GameObject.hpp"
 
-class OOPSimulation final : public ISimulation {
-private:
-    std::vector<std::unique_ptr<GameObject>> objects;
+namespace OOP {
+    class OOPSimulation final : public ISimulation {
+    private:
+        std::vector<std::unique_ptr<GameObject>> objects;
 
-public:
-    void initialize(
-        std::span<const ObjectState> initialObjects
-    ) override;
+    public:
+        void initialize(
+            std::span<const ObjectState> initialObjects
+        ) override;
 
-    void update(float deltaTime) override;
+        void update(float deltaTime) override;
 
-    std::size_t getObjectCount() const override;
+        std::size_t getObjectCount() const override;
 
-    std::vector<ObjectState> snapshot() const override;
-};
-
+        std::vector<ObjectState> snapshot() const override;
+    };
+}

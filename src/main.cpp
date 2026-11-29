@@ -2,6 +2,8 @@
 #include <iostream>
 #include <vector>
 
+using namespace OOP;
+
 int main() {
     const std::vector<ObjectState> initialObjects = {
         {
