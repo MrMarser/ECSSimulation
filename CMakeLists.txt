@@ -5,6 +5,7 @@ project(ECSSimulation LANGUAGES CXX)
 add_executable(ECSSimulation
     src/main.cpp
     src/oop/OOPSimulation.cpp
+    src/ecs/ECSSimulation.cpp
 )
 
 target_compile_features(ECSSimulation PRIVATE cxx_std_20)
