@@ -3,22 +3,22 @@
 #include "Particle.hpp"
 #include "Projectile.hpp"
 
-namespace OOP {
+namespace oop {
     void OOPSimulation::initialize(
-        std::span<const ObjectState> initialObjects
+        std::span<const simulation::ObjectState> initialObjects
     ) {
         objects.clear();
         objects.reserve(initialObjects.size());
 
         for (const auto& state : initialObjects) {
             switch (state.type) {
-                case ObjectType::Particle:
+                case simulation::ObjectType::Particle:
                     objects.push_back(
                         std::make_unique<Particle>(state)
                     );
                     break;
 
-                case ObjectType::Projectile:
+                case simulation::ObjectType::Projectile:
                     objects.push_back(
                         std::make_unique<Projectile>(state)
                     );
@@ -41,8 +41,8 @@ namespace OOP {
         return objects.size();
     }
 
-    std::vector<ObjectState> OOPSimulation::snapshot() const {
-        std::vector<ObjectState> result;
+    std::vector<simulation::ObjectState> OOPSimulation::snapshot() const {
+        std::vector<simulation::ObjectState> result;
 
         result.reserve(objects.size());
 

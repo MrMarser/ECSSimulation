@@ -1,14 +1,14 @@
 #pragma once
 
 #include "simulation/SimulationTypes.hpp"
-namespace OOP {
+namespace oop {
     class GameObject {
     protected:
-        Vector2 position;
-        Vector2 velocity;
+        simulation::Vector2 position;
+        simulation::Vector2 velocity;
         float lifetime;
 
-        explicit GameObject(const ObjectState& initialState)
+        explicit GameObject(const simulation::ObjectState& initialState)
             : position(initialState.position),
             velocity(initialState.velocity),
             lifetime(initialState.lifetime) {}
@@ -18,13 +18,13 @@ namespace OOP {
 
         virtual void update(float deltaTime) = 0;
 
-        virtual ObjectType getType() const = 0;
+        virtual simulation::ObjectType getType() const = 0;
 
         bool isAlive() const {
             return lifetime > 0.0f;
         }
 
-        ObjectState getState() const {
+        simulation::ObjectState getState() const {
             return {
                 getType(),
                 position,

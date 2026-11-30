@@ -1,14 +1,14 @@
 #pragma once
 
 #include "GameObject.hpp"
-namespace OOP {
+namespace oop {
     class Particle final : public GameObject {
     public:
-        explicit Particle(const ObjectState& initialState)
+        explicit Particle(const simulation::ObjectState& initialState)
             : GameObject(initialState) {}
 
-        ObjectType getType() const override {
-            return ObjectType::Particle;
+        simulation::ObjectType getType() const override {
+            return simulation::ObjectType::Particle;
         }
 
         void update(float deltaTime) override {

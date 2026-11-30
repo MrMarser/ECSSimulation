@@ -1,14 +1,14 @@
 #pragma once
 
 #include "GameObject.hpp"
-namespace OOP {
+namespace oop {
 class Projectile final : public GameObject {
     public:
-        explicit Projectile(const ObjectState& initialState)
+        explicit Projectile(const simulation::ObjectState& initialState)
             : GameObject(initialState) {}
 
-        ObjectType getType() const override {
-            return ObjectType::Projectile;
+        simulation::ObjectType getType() const override {
+            return simulation::ObjectType::Projectile;
         }
 
         void update(float deltaTime) override {

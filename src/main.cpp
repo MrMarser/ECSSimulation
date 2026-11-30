@@ -2,18 +2,18 @@
 #include <iostream>
 #include <vector>
 
-using namespace OOP;
+using namespace oop;
 
 int main() {
-    const std::vector<ObjectState> initialObjects = {
+    const std::vector<simulation::ObjectState> initialObjects = {
         {
-            ObjectType::Particle,
+            simulation::ObjectType::Particle,
             {0, 0},
             {10, 10},
             2.0f
         },
         {
-            ObjectType::Projectile,
+            simulation::ObjectType::Projectile,
             {0, 0},
             {20, 0},
             0.5f
