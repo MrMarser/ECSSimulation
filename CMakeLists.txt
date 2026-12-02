@@ -5,6 +5,7 @@ project(ECSSimulation LANGUAGES CXX)
 add_executable(ECSSimulation
     src/main.cpp
     src/oop/OOPSimulation.cpp
+    src/oop_contiguous/ContiguousSimulation.cpp
     src/ecs/ECSSimulation.cpp
 )
 

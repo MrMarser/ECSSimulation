@@ -2,6 +2,7 @@
 
 #include "simulation/ISimulation.hpp"
 #include "GameObject.hpp"
+#include <memory>
 
 namespace oop {
     class OOPSimulation final : public simulation::ISimulation {
