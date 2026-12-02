@@ -1,5 +1,9 @@
 #pragma once
 
+#include <vector>
+#include <span>
+#include <cstddef>
+
 #include "Particle.hpp"
 #include "Projectile.hpp"
 #include "simulation/ISimulation.hpp"
