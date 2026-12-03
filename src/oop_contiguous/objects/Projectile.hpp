@@ -1,3 +1,6 @@
+/*
+    Снаряд с постоянной скоростью
+*/
 #pragma once
 
 #include "Motion.hpp"

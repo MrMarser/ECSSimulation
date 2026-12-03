@@ -1,3 +1,6 @@
+/*
+    Частица подверженная гравитации
+*/
 #pragma once
 
 #include "Motion.hpp"
