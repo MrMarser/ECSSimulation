@@ -3,38 +3,48 @@
 */
 #pragma once
 
-#include "Motion.hpp"
+#include "oop_contiguous/components/Motion.hpp"
+#include "oop_contiguous/components/Lifetime.hpp"
+#include "simulation/SimulationConstants.hpp"
+#include "simulation/SimulationTypes.hpp"
 
 namespace oop_contiguous {
 
     class Particle {
     private:
+        simulation::ObjectId id;
         Motion motion;
-        float lifetime;
+        Lifetime lifetime;
 
     public:
-        explicit Particle(const simulation::ObjectState& state)
-            : motion{state.position, state.velocity},
-              lifetime(state.lifetime) {}
+        explicit Particle(
+            const simulation::ObjectState& state
+        ) noexcept
+            : id(state.id),
+              motion{state.position, state.velocity},
+              lifetime{state.lifetime} {}
 
-        void update(float deltaTime) {
-            motion.velocity.y -= 9.81f * deltaTime;
+        void update(float deltaTime) noexcept {
+            motion.velocity.y -=
+                simulation::gravity * deltaTime;
 
             motion.integrate(deltaTime);
-
-            lifetime -= deltaTime;
+            lifetime.update(deltaTime);
         }
 
-        bool isAlive() const {
-            return lifetime > 0.0f;
+        [[nodiscard]]
+        bool isAlive() const noexcept {
+            return lifetime.isAlive();
         }
 
-        simulation::ObjectState getState() const {
+        [[nodiscard]]
+        simulation::ObjectState getState() const noexcept {
             return {
-                simulation::ObjectType::Particle,
-                motion.position,
-                motion.velocity,
-                lifetime
+                .id = id,
+                .type = simulation::ObjectType::Particle,
+                .position = motion.position,
+                .velocity = motion.velocity,
+                .lifetime = lifetime.remaining
             };
         }
     };

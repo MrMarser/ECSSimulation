@@ -7,6 +7,9 @@ add_executable(ECSSimulation
     src/oop/OOPSimulation.cpp
     src/oop_contiguous/ContiguousSimulation.cpp
     src/ecs/ECSSimulation.cpp
+    src/oop_contiguous/components/SpawnTimer.hpp
+    src/simulation/SpawnRequest.hpp
+    src/simulation/ObjectIdGenerator.hpp
 )
 
 target_compile_features(ECSSimulation PRIVATE cxx_std_20)
