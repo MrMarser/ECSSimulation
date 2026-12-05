@@ -19,7 +19,7 @@ compile_commands.json
 *.exe
 *.dSYM/
 /ECSSimulation
-
+OOP_CONTIGUOUS.md
 # Local editor and operating system files
 .vscode/
 .idea/
