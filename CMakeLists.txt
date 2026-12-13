@@ -19,3 +19,16 @@ set_target_properties(ECSSimulation PROPERTIES
 )
 
 target_include_directories(ECSSimulation PRIVATE src)
+
+include(CTest)
+if(BUILD_TESTING)
+    add_executable(OOPParity
+        tests/OOPParity.cpp
+        src/oop/OOPSimulation.cpp
+        src/oop_contiguous/ContiguousSimulation.cpp
+    )
+    target_compile_features(OOPParity PRIVATE cxx_std_20)
+    set_target_properties(OOPParity PROPERTIES CXX_EXTENSIONS OFF)
+    target_include_directories(OOPParity PRIVATE src)
+    add_test(NAME OOPParity COMMAND OOPParity)
+endif()

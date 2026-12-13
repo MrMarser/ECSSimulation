@@ -1,36 +1,32 @@
 #pragma once
 
+#include "oop/components/Lifetime.hpp"
 #include "simulation/SimulationTypes.hpp"
+#include "simulation/SpawnRequest.hpp"
+#include <vector>
+
 namespace oop {
     class GameObject {
     protected:
-        simulation::Vector2 position;
-        simulation::Vector2 velocity;
-        float lifetime;
+        simulation::ObjectId id;
+        Lifetime lifetime;
 
-        explicit GameObject(const simulation::ObjectState& initialState)
-            : position(initialState.position),
-            velocity(initialState.velocity),
-            lifetime(initialState.lifetime) {}
+        explicit GameObject(const simulation::ObjectState& state) noexcept
+            : id(state.id),
+              lifetime{state.lifetime} {}
 
     public:
         virtual ~GameObject() = default;
 
-        virtual void update(float deltaTime) = 0;
+        virtual void update(
+            float deltaTime,
+            std::vector<simulation::SpawnRequest>& spawnBuffer
+        ) = 0;
 
-        virtual simulation::ObjectType getType() const = 0;
-
-        bool isAlive() const {
-            return lifetime > 0.0f;
+        [[nodiscard]] bool isAlive() const noexcept {
+            return lifetime.isAlive();
         }
 
-        simulation::ObjectState getState() const {
-            return {
-                getType(),
-                position,
-                velocity,
-                lifetime
-            };
-        }
+        [[nodiscard]] virtual simulation::ObjectState getState() const noexcept = 0;
     };
 }
