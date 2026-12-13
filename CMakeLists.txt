@@ -22,13 +22,24 @@ target_include_directories(ECSSimulation PRIVATE src)
 
 include(CTest)
 if(BUILD_TESTING)
-    add_executable(OOPParity
-        tests/OOPParity.cpp
+    add_executable(SimulationParity
+        tests/SimulationParity.cpp
+        src/ecs/ECSSimulation.cpp
         src/oop/OOPSimulation.cpp
         src/oop_contiguous/ContiguousSimulation.cpp
     )
-    target_compile_features(OOPParity PRIVATE cxx_std_20)
-    set_target_properties(OOPParity PROPERTIES CXX_EXTENSIONS OFF)
-    target_include_directories(OOPParity PRIVATE src)
-    add_test(NAME OOPParity COMMAND OOPParity)
+    target_compile_features(SimulationParity PRIVATE cxx_std_20)
+    set_target_properties(SimulationParity PROPERTIES CXX_EXTENSIONS OFF)
+    target_include_directories(SimulationParity PRIVATE src)
+    add_test(NAME SimulationParity COMMAND SimulationParity)
 endif()
+
+add_executable(SimulationBenchmark
+    benchmarks/SimulationBenchmark.cpp
+    src/ecs/ECSSimulation.cpp
+    src/oop/OOPSimulation.cpp
+    src/oop_contiguous/ContiguousSimulation.cpp
+)
+target_compile_features(SimulationBenchmark PRIVATE cxx_std_20)
+set_target_properties(SimulationBenchmark PROPERTIES CXX_EXTENSIONS OFF)
+target_include_directories(SimulationBenchmark PRIVATE src)
