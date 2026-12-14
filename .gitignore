@@ -7,7 +7,8 @@ CMakeCache.txt
 cmake_install.cmake
 compile_commands.json
 /CMakeUserPresets.json
-/tests
+/tests/*
+!/tests/SimulationParity.cpp
 
 # Compiled files and debug symbols
 *.o
@@ -28,3 +29,4 @@ OOP_CONTIGUOUS.md
 *~
 .DS_Store
 Thumbs.db
+tests
