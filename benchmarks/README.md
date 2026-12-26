@@ -5,10 +5,9 @@
 Из корня проекта выполните команды ниже. Последний аргумент задаёт каталог для двух CSV. При повторном запуске в тот же каталог файлы перезаписываются. Без аргумента используется results.
 
 ```sh
-cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON
-cmake --build build-release --parallel
-ctest --test-dir build-release --output-on-failure
-./build-release/SimulationBenchmark results/repeat
+cmake -S . -B build-release -DCMAKE_BUILD_TYPE=Release
+cmake --build build-release --target ECSSimulation --parallel
+./build-release/ECSSimulation results/repeat
 ```
 
 ## Методика

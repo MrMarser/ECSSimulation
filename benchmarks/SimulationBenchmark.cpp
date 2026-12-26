@@ -1,3 +1,4 @@
+#include "SimulationBenchmark.hpp"
 #include "ecs/ECSSimulation.hpp"
 #include "oop/OOPSimulation.hpp"
 #include "oop_contiguous/ContiguousSimulation.hpp"
@@ -124,8 +125,7 @@ namespace {
     }
 }
 
-int main(int argc, char** argv) {
-    const std::filesystem::path directory = argc > 1 ? argv[1] : "results";
+void runBenchmark(const std::filesystem::path& directory) {
     std::filesystem::create_directories(directory);
     std::ofstream raw, summary;
     raw.exceptions(std::ios::failbit | std::ios::badbit);

@@ -30,3 +30,6 @@ OOP_CONTIGUOUS.md
 .DS_Store
 Thumbs.db
 tests
+*.docx
+marks.txt
+results/
